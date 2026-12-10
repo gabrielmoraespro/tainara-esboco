@@ -140,7 +140,7 @@ section{position:relative;padding:clamp(80px,11vw,140px) 0}
 .top .logo img{transition:opacity .45s ease}
 .top .logo .logo-alt{position:absolute;left:0;top:0;opacity:0}
 .top nav a,.menu-btn,.menu-btn span,.top .btn{transition:color .45s ease,background-color .45s ease,box-shadow .45s ease,transform .2s ease}
-.top.solid{background:rgba(133,88,106,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 14px 30px -22px rgba(46,10,22,.7)}
+.top.solid{background:rgba(133,88,106,.97);box-shadow:0 14px 30px -22px rgba(46,10,22,.7)}
 .top.solid .logo img:first-child{opacity:0}
 .top.solid .logo .logo-alt{opacity:1}
 .top.solid nav a{color:#FFF3F1}
@@ -195,7 +195,7 @@ section{position:relative;padding:clamp(80px,11vw,140px) 0}
 .hero .tag.t1{left:-34px;bottom:70px}
 .hero .tag.t2{right:-26px;top:38%}
 /* entrada orquestrada */
-.js .load{opacity:0;transform:translateY(16px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.js .load{opacity:0;transform:translateY(12px);transition:opacity .6s cubic-bezier(.2,.7,.2,1),transform .6s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
 .ready .load{opacity:1;transform:none}
 @media (max-width:860px){
   .hero .wrap{grid-template-columns:1fr}
@@ -205,7 +205,7 @@ section{position:relative;padding:clamp(80px,11vw,140px) 0}
 }
 
 /* ---------- revelação no scroll ---------- */
-.js .rv{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.js .rv{opacity:0;transform:translateY(22px);transition:opacity .65s cubic-bezier(.2,.7,.2,1),transform .65s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
 .rv.in{opacity:1;transform:none}
 
 /* ---------- reconheça ---------- */
@@ -400,15 +400,15 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opa
 <section class="hero" id="inicio">
   <div class="wrap">
     <div>
-      <h1 class="load" style="--d:.1s">Por que algumas angústias e desafios parecem sempre voltar?</h1>
-      <p class="lead load" style="--d:.35s">Eu posso te ajudar a entender esses ciclos e construir novas formas de lidar com eles.</p>
-      <p class="who load" style="--d:.5s"><strong>Tainara Nascimento</strong>, psicóloga clínica. Psicoterapia para adultos e adolescentes, presencial em Gravataí e Cachoeirinha ou online.</p>
-      <div class="cta-row load" style="--d:.65s">
+      <h1 class="load" style="--d:0s">Por que algumas angústias e desafios parecem sempre voltar?</h1>
+      <p class="lead load" style="--d:.16s">Eu posso te ajudar a entender esses ciclos e construir novas formas de lidar com eles.</p>
+      <p class="who load" style="--d:.24s"><strong>Tainara Nascimento</strong>, psicóloga clínica. Psicoterapia para adultos e adolescentes, presencial em Gravataí e Cachoeirinha ou online.</p>
+      <div class="cta-row load" style="--d:.32s">
         <a class="btn btn-wine" href="https://wa.me/5551989154809?text=Ol%C3%A1%2C%20Tainara%21%20Vi%20seu%20site%20e%20gostaria%20de%20agendar%20uma%20consulta." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3z"/></svg>Quero agendar</a>
         <a class="btn btn-line" href="#terapia">Como funciona a terapia</a>
       </div>
     </div>
-    <div class="photo load" style="--d:.2s" id="heroPhoto">
+    <div class="photo load" style="--d:.08s" id="heroPhoto">
       <div class="arch"><img src="assets/img/tainara-hero.webp" alt="Tainara Nascimento sorrindo, ao ar livre" width="900" height="915" fetchpriority="high" decoding="async"></div>
       <div class="tag t1"><b>Presencial</b>Gravataí e Cachoeirinha</div>
       <div class="tag t2"><b>Online</b>onde você estiver</div>
@@ -644,18 +644,20 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opa
   /* revelação */
   var io = new IntersectionObserver(function(es){
     es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
-  }, {threshold:.18, rootMargin:'0px 0px -6% 0px'});
+  }, {threshold:.12, rootMargin:'0px 0px -4% 0px'});
   document.querySelectorAll('.rv').forEach(function(el){ io.observe(el); });
 
   /* citação palavra por palavra */
   var q = document.getElementById('quote');
   q.innerHTML = q.textContent.trim().split(/\s+/).map(function(w){ return '<span class="w">'+w+'</span>'; }).join(' ');
   var words = q.querySelectorAll('.w');
+  var lastN = -1;
   function quote(){
     var r = q.getBoundingClientRect(), vh = window.innerHeight;
     var p = (vh * .85 - r.top) / (r.height + vh * .35);
     p = Math.max(0, Math.min(1, p));
     var n = Math.round(p * words.length);
+    if(n === lastN) return; lastN = n;
     words.forEach(function(w,i){ w.classList.toggle('on', i < n); });
   }
 
@@ -673,8 +675,12 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opa
 
   function abs(el){ var r = el.getBoundingClientRect(); return {x:r.left + window.scrollX, y:r.top + window.scrollY, w:r.width, h:r.height}; }
 
-  function build(){
+  var lastSize = '';
+  function build(force){
     var vw = doc.clientWidth, H = doc.scrollHeight;
+    var key = vw + 'x' + H;
+    if(!force && key === lastSize) return;
+    lastSize = key;
     svg.setAttribute('width', vw); svg.setAttribute('height', H);
     svg.style.height = H + 'px';
     var wrapW = Math.min(vw, 1200), pad = parseFloat(getComputedStyle(document.querySelector('.wrap')).paddingLeft);
@@ -682,25 +688,28 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opa
     var gL = Math.max(9, edge + (edge > 30 ? -10 : pad * .42));
     var gR = vw - gL;
 
+    // o caminho é montado em segmentos curtos: medir cada um separado é muito mais rápido
+    var segs = [], cur = null;
+    function add(str, end){ segs.push({s:cur, d:str}); cur = end; }
+
     // ciclo: duas voltas em torno da foto, cada uma um pouco maior (sempre volta...)
     var ph = abs(document.getElementById('heroPhoto').querySelector('.arch'));
     var cx = ph.x + ph.w/2, cy = ph.y + ph.h/2, rx = ph.w/2 + 22, ry = ph.h/2 + 22;
-    var d = 'M' + cx + ',' + (cy+ry);
-    d += ' A' + rx + ',' + ry + ' 0 0 1 ' + cx + ',' + (cy-ry);
-    d += ' A' + (rx+6) + ',' + (ry+6) + ' 0 0 1 ' + (cx+4) + ',' + (cy+ry+10);
-    d += ' A' + (rx+12) + ',' + (ry+12) + ' 0 0 1 ' + (cx+2) + ',' + (cy-ry-14);
-    d += ' A' + (rx+18) + ',' + (ry+18) + ' 0 0 1 ' + (cx+10) + ',' + (cy+ry+22);
-    var tmp = document.createElementNS('http://www.w3.org/2000/svg','path'); tmp.setAttribute('d', d);
-    loopLen = tmp.getTotalLength();
+    cur = {x:cx, y:cy+ry};
+    add('A' + rx + ',' + ry + ' 0 0 1 ' + cx + ',' + (cy-ry), {x:cx, y:cy-ry});
+    add('A' + (rx+6) + ',' + (ry+6) + ' 0 0 1 ' + (cx+4) + ',' + (cy+ry+10), {x:cx+4, y:cy+ry+10});
+    add('A' + (rx+12) + ',' + (ry+12) + ' 0 0 1 ' + (cx+2) + ',' + (cy-ry-14), {x:cx+2, y:cy-ry-14});
+    add('A' + (rx+18) + ',' + (ry+18) + ' 0 0 1 ' + (cx+10) + ',' + (cy+ry+22), {x:cx+10, y:cy+ry+22});
+    var loopSegs = segs.length;
 
     // ...até que se solta e segue
     var mobile = vw < 860, pts = [], last = {x:cx+10, y:cy+ry+22};
     if(mobile){
       var ey = cy + ry + 64;
-      d += ' C' + (cx-40) + ',' + (cy+ry+34) + ' ' + gL + ',' + (cy+ry+24) + ' ' + gL + ',' + ey;
+      add('C' + (cx-40) + ',' + (cy+ry+34) + ' ' + gL + ',' + (cy+ry+24) + ' ' + gL + ',' + ey, {x:gL, y:ey});
       last = {x:gL, y:ey};
     }
-    document.querySelectorAll('[data-thread]').forEach(function(sec, i){
+    document.querySelectorAll('[data-thread]').forEach(function(sec){
       var b = abs(sec), side = sec.dataset.thread;
       var top = b.y + Math.min(110, b.h * .2), bot = b.y + b.h - Math.min(90, b.h * .18);
       if(side === 'end') return;
@@ -713,7 +722,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opa
     });
     pts.forEach(function(p){
       var dy = p.y - last.y;
-      d += ' C' + last.x + ',' + (last.y + dy*.5) + ' ' + p.x + ',' + (p.y - dy*.5) + ' ' + p.x + ',' + p.y;
+      add('C' + last.x + ',' + (last.y + dy*.5) + ' ' + p.x + ',' + (p.y - dy*.5) + ' ' + p.x + ',' + p.y, p);
       last = p;
     });
 
@@ -727,12 +736,30 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opa
       sp.push({x: fx + Math.cos(ang) * r0x * grow, y: fy + Math.sin(ang) * r0y * grow * 1.25});
     }
     var s0 = sp[0];
-    d += ' C' + last.x + ',' + s0.y + ' ' + (s0.x - Math.min(140, (s0.x-last.x)*.5)) + ',' + (s0.y + 6) + ' ' + s0.x + ',' + s0.y;
-    for(j = 1; j < sp.length; j++){ d += ' L' + sp[j].x.toFixed(1) + ',' + sp[j].y.toFixed(1); }
+    add('C' + last.x + ',' + s0.y + ' ' + (s0.x - Math.min(140, (s0.x-last.x)*.5)) + ',' + (s0.y + 6) + ' ' + s0.x + ',' + s0.y, s0);
+    var spiral = '';
+    for(j = 1; j < sp.length; j++){ spiral += ' L' + sp[j].x.toFixed(1) + ',' + sp[j].y.toFixed(1); }
+    add(spiral.slice(1), sp[sp.length-1]);
     endPt = sp[sp.length-1];
 
+    var d = 'M' + segs[0].s.x + ',' + segs[0].s.y;
+    segs.forEach(function(g){ d += ' ' + g.d; });
     path.setAttribute('d', d); path2.setAttribute('d', d);
-    total = path.getTotalLength();
+
+    // amostras (comprimento x maior y já alcançado), medindo segmento por segmento
+    var tmp = document.createElementNS('http://www.w3.org/2000/svg','path');
+    samples = []; total = 0; loopLen = 0;
+    var maxY = -1, step = 10;
+    segs.forEach(function(g, gi){
+      tmp.setAttribute('d', 'M' + g.s.x + ',' + g.s.y + ' ' + g.d);
+      var len = tmp.getTotalLength(), L;
+      for(L = 0; L < len; L += step){ maxY = Math.max(maxY, tmp.getPointAtLength(L).y); samples.push([total + L, maxY]); }
+      maxY = Math.max(maxY, tmp.getPointAtLength(len).y);
+      total += len;
+      if(gi < loopSegs) loopLen = total;
+    });
+    samples.push([total, maxY]);
+
     path.style.strokeDasharray = path2.style.strokeDasharray = total + ' ' + total;
     clip.innerHTML = '';
     document.querySelectorAll('.words').forEach(function(el){
@@ -740,11 +767,6 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opa
       r.setAttribute('x', 0); r.setAttribute('y', b.y); r.setAttribute('width', vw); r.setAttribute('height', b.h); clip.appendChild(r);
     });
     dot.setAttribute('cx', endPt.x); dot.setAttribute('cy', endPt.y);
-
-    // amostras: comprimento x maior y já alcançado
-    samples = []; var maxY = -1, step = 8;
-    for(var L = 0; L <= total; L += step){ var pt = path.getPointAtLength(L); maxY = Math.max(maxY, pt.y); samples.push([L, maxY]); }
-    samples.push([total, Math.max(maxY, path.getPointAtLength(total).y)]);
     draw();
   }
 
@@ -777,19 +799,19 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opa
   if(window.ResizeObserver){ new ResizeObserver(rebuild).observe(document.body); }
   window.addEventListener('load', rebuild);
   if(document.fonts && document.fonts.ready) document.fonts.ready.then(rebuild);
-  document.querySelectorAll('details').forEach(function(dt){ dt.addEventListener('toggle', rebuild); });
+  document.querySelectorAll('details').forEach(function(dt){ dt.addEventListener('toggle', function(){ setTimeout(rebuild, 420); }); });
 
   build(); frame();
 
   // desenho de abertura: o ciclo se fecha em volta dela
   if(!reduce){
-    var t0 = null, dur = 2600;
+    var t0 = null, dur = 2000;
     setTimeout(function(){
       requestAnimationFrame(function an(ts){
         if(!t0) t0 = ts; loadP = Math.min(1, (ts - t0) / dur); draw();
         if(loadP < 1) requestAnimationFrame(an);
       });
-    }, 500);
+    }, 250);
   } else { loadP = 1; draw(); }
 })();
 </script>
