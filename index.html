@@ -86,7 +86,7 @@
   --max:1200px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-x:clip}
 body{background:var(--paper);color:var(--ink);font:400 1.0625rem/1.65 var(--sans);overflow-x:hidden;position:relative}
 img{display:block;max-width:100%}
 a{color:inherit}
@@ -227,7 +227,7 @@ section{position:relative;padding:clamp(80px,11vw,140px) 0}
 .creds li{display:flex;gap:14px;align-items:flex-start}
 .creds li::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--sage);margin-top:.55em;flex:none}
 .crp{background:#FFF3B8;padding:0 .35em;border-radius:4px}
-@media (max-width:860px){.about .wrap{grid-template-columns:1fr}.about .pic{max-width:340px}}
+@media (max-width:860px){.about .wrap{grid-template-columns:1fr}.about .pic{max-width:340px}.about .pic .mark{right:-10px;bottom:-22px;width:80px;height:80px}}
 
 /* ---------- onde ---------- */
 .places h2{margin-bottom:56px}
