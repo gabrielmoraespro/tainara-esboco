@@ -414,6 +414,11 @@ h1{font-size:clamp(2.5rem,4.9vw,4.35rem);line-height:1.03;letter-spacing:-.02em;
 /* citação fixa enquanto as palavras acendem */
 .belief.pinned{min-height:100vh;min-height:100svh;display:grid;align-content:center;padding:100px 0 60px}
 
+/* fio em 3D (WebGL) atrás do conteúdo */
+#fio3d{position:fixed;inset:0;width:100%;height:100%;z-index:15;pointer-events:none;opacity:0;transition:opacity 1.2s ease}
+#fio3d.on{opacity:1}
+main,footer{position:relative;z-index:1}
+
 /* ---------- textura de papel ---------- */
 body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .34 0 0 0 0 .08 0 0 0 0 .16 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 
@@ -454,6 +459,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opa
 <body>
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
 
+<canvas id="fio3d" aria-hidden="true"></canvas>
 <svg id="thread" aria-hidden="true"><defs><clipPath id="darkClip"></clipPath></defs><path id="threadPath"/><path id="threadLight" clip-path="url(#darkClip)"/><circle class="end" r="5"/></svg>
 
 <header class="top" id="top">
@@ -1044,6 +1050,43 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opa
       sc.onload = function(){ if(++n === libs.length) motion(); };
       document.body.appendChild(sc);
     });
+    fio3d();
+  }
+
+  /* o fio em 3D: nó em volta da foto que se desfaz e vira um círculo no fim */
+  function fio3d(){
+    var con = navigator.connection;
+    if(con && (con.saveData || /2g/.test(con.effectiveType || ''))) return;
+    var test = document.createElement('canvas');
+    if(!(test.getContext('webgl2') || test.getContext('webgl'))) return;
+    var sc = document.createElement('script'); sc.src = 'assets/js/fio3d.min.js'; sc.async = true;
+    sc.onload = function(){
+      var cv = document.getElementById('fio3d'), heroEl = document.querySelector('.hero'), arch = document.querySelector('#heroPhoto .arch'), tg = document.querySelectorAll('#heroPhoto .tag'),
+          fin = document.getElementById('final'), fbtn = document.getElementById('finalBtn');
+      var small = window.innerWidth < 860;
+      var st = {knot:0, ring:0, opacity:1, knotC:[0,0], ringC:[0,0], r:300, ringR:70};
+      function clamp(v){ return v < 0 ? 0 : v > 1 ? 1 : v; }
+      var ok = Fio3D.start({canvas:cv, mobile:small, getState:function(){
+        var vh = window.innerHeight, y = window.scrollY, hh = heroEl.offsetHeight;
+        var a = arch.getBoundingClientRect(), b = fbtn.getBoundingClientRect(), f = fin.getBoundingClientRect();
+        st.knotC = [a.left + a.width/2, a.top + a.height/2];
+        st.r = a.height * .7;
+        st.occA = [a.left + a.width/2, a.top + a.height/2, a.width/2, a.height/2];
+        var r1 = tg[0].getBoundingClientRect(), r2 = tg[1].getBoundingClientRect();
+        st.tagA = [r1.left + r1.width/2, r1.top + r1.height/2, r1.width/2 + 4, r1.height/2 + 4];
+        st.tagB = [r2.left + r2.width/2, r2.top + r2.height/2, r2.width/2 + 4, r2.height/2 + 4];
+        st.occB = [b.left + b.width/2, b.top + b.height/2, b.width/2, b.height/2];
+        st.knot = clamp(y / (hh * .75));
+        var heroOp = 1 - clamp((y - hh * .4) / (vh * .55));
+        st.ring = clamp((vh - f.top) / (vh * .75));
+        st.ringC = [b.left + b.width/2, b.top + b.height/2];
+        st.ringR = small ? 64 : 105;
+        st.opacity = Math.max(heroOp, st.ring);
+        return st;
+      }});
+      if(ok) requestAnimationFrame(function(){ cv.classList.add('on'); });
+    };
+    document.body.appendChild(sc);
   }
   if(document.readyState === 'complete') loadMotion(); else window.addEventListener('load', loadMotion);
 

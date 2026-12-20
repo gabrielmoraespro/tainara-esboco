@@ -1,0 +1,11 @@
+{
+  "name": "tainara-esboco",
+  "private": true,
+  "scripts": {
+    "build": "esbuild src/fio3d.js --bundle --minify --format=iife --global-name=Fio3D --target=es2018 --outfile=assets/js/fio3d.min.js"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "three": "^0.187.0"
+  }
+}
