@@ -89,6 +89,7 @@
   --max:1200px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
+html.smooth{scroll-behavior:auto}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-x:clip}
 body{background:linear-gradient(180deg,var(--lilac) 0,#F0E3E8 420px,var(--paper) 980px) no-repeat,var(--paper);color:var(--ink);font:400 1.0625rem/1.65 var(--sans);overflow-x:clip;position:relative}
 img{display:block;max-width:100%}
@@ -180,8 +181,8 @@ section{position:relative;padding:clamp(80px,11vw,140px) 0}
 }
 
 /* ---------- hero ---------- */
-.hero{padding:clamp(40px,7vw,90px) 0 clamp(70px,8vw,110px)}
-.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(40px,6vw,90px);align-items:center}
+.hero{padding:clamp(32px,5vw,64px) 0 clamp(80px,8vw,110px)}
+.hero .wrap{display:grid;grid-template-columns:1.25fr .75fr;gap:clamp(40px,6vw,90px);align-items:center}
 .hero h1{margin-bottom:28px}
 .hero .lead{margin-bottom:18px}
 .hero .who{color:var(--ink-soft);font-size:1rem;margin-bottom:36px}
@@ -208,28 +209,51 @@ section{position:relative;padding:clamp(80px,11vw,140px) 0}
 .js .rv{opacity:0;transform:translateY(22px);transition:opacity .65s cubic-bezier(.2,.7,.2,1),transform .65s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
 .rv.in{opacity:1;transform:none}
 
-/* ---------- reconheça ---------- */
-.signs .head{max-width:720px;margin-bottom:56px}
-.signs .head p{margin-top:18px}
-.signs ul{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(28px,3.5vw,48px) clamp(24px,3vw,44px)}
-.signs li{padding-top:22px;border-top:1.5px solid var(--rose)}
-.signs li h3{font-size:1.3rem;margin-bottom:10px}
-.signs li p{color:var(--ink-soft);font-size:1rem}
-@media (max-width:900px){.signs ul{grid-template-columns:1fr 1fr}}
-@media (max-width:600px){.signs ul{grid-template-columns:1fr}}
+/* ---------- reconheça: lista que acompanha a leitura ---------- */
+.signs .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(40px,7vw,110px);align-items:start}
+.signs .head{position:sticky;top:130px}
+.signs .head .lead{margin-top:22px}
+.sign-list{list-style:none;counter-reset:n}
+.sign-list li{display:grid;grid-template-columns:64px 1fr;gap:6px 18px;padding:clamp(26px,3vw,38px) 0;border-top:1.5px solid var(--rose);transition:opacity .5s ease}
+.sign-list li:last-child{border-bottom:1.5px solid var(--rose)}
+.sign-list .n{font:400 1rem/1 var(--serif);color:var(--mauve);padding-top:.7em;letter-spacing:.04em}
+.sign-list h3{font-size:clamp(1.55rem,2.6vw,2.15rem);line-height:1.12;margin-bottom:10px;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.sign-list p{color:var(--ink-soft);font-size:1.02rem}
+.anim .sign-list li{opacity:.32}
+.anim .sign-list li.on{opacity:1}
+.anim .sign-list li.on h3{transform:translateX(6px)}
+@media (max-width:900px){.signs .wrap{grid-template-columns:1fr;gap:28px}.signs .head{position:static}.sign-list li{grid-template-columns:44px 1fr}}
 
-/* ---------- especialidades ---------- */
-.focus{background:linear-gradient(160deg,var(--lilac-2),var(--paper-2))}
-.focus h2{margin-bottom:56px;max-width:640px}
-.focus .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,2.5vw,32px)}
-.focus article{background:#FFF8F5;border-radius:28px;padding:36px 32px 34px;display:flex;flex-direction:column;gap:14px;transition:transform .4s cubic-bezier(.2,.7,.2,1),box-shadow .4s ease}
-.focus article:hover{transform:translateY(-6px);box-shadow:0 28px 50px -30px rgba(87,20,42,.45)}
-.focus .blob{transition:transform .6s cubic-bezier(.3,1.4,.5,1)}
-.focus article:hover .blob{transform:rotate(-8deg) scale(1.08)}
-.focus article:nth-child(2){border-radius:120px 120px 28px 28px;padding-top:56px}
-.focus .blob{width:54px;height:54px;margin-bottom:8px}
-.focus article p{color:var(--ink-soft);font-size:1rem;flex:1}
-@media (max-width:900px){.focus .grid{grid-template-columns:1fr}.focus article:nth-child(2){border-radius:28px;padding-top:36px}}
+/* ---------- especialidades: faixa horizontal ---------- */
+.focus{background:linear-gradient(160deg,var(--lilac-2),var(--paper-2));overflow:clip}
+.hz{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+.hz-track{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,2.5vw,32px)}
+.hz-intro{grid-column:1/-1;margin-bottom:24px}
+.hz-intro h2{max-width:640px}
+.hz-hint,.hz-bar{display:none}
+.hz-card{position:relative;background:#FFF8F5;border-radius:28px;padding:36px 32px 34px;display:flex;flex-direction:column;gap:14px;transition:transform .4s cubic-bezier(.2,.7,.2,1),box-shadow .4s ease;overflow:hidden}
+.hz-card:hover{transform:translateY(-6px);box-shadow:0 28px 50px -30px rgba(87,20,42,.45)}
+.hz-card .num{position:absolute;right:26px;top:18px;font:400 clamp(3.5rem,6vw,6.5rem)/1 var(--serif);color:transparent;-webkit-text-stroke:1px rgba(133,88,106,.45)}
+.hz-card .blob{width:54px;height:54px;margin-bottom:8px;transition:transform .6s cubic-bezier(.3,1.4,.5,1)}
+.hz-card:hover .blob{transform:rotate(-8deg) scale(1.08)}
+.hz-card:nth-of-type(2){border-radius:160px 160px 28px 28px}
+.hz-card p{color:var(--ink-soft);font-size:1rem;flex:1}
+@media (max-width:900px){.hz-track{grid-template-columns:1fr}.hz-card:nth-of-type(2){border-radius:28px}}
+/* modo horizontal (desktop, com movimento) */
+.focus.is-hz{padding:0;height:100vh;height:100svh}
+.is-hz .hz{max-width:none;padding:0;height:100%;display:flex;flex-direction:column;justify-content:center}
+.is-hz .hz-track{display:flex;align-items:center;gap:clamp(28px,3vw,48px);width:max-content;padding:70px max(var(--pad),calc((100vw - var(--max))/2 + var(--pad))) 0;will-change:transform}
+.is-hz .hz-intro{width:min(440px,32vw);flex:none;margin:0}
+.is-hz .hz-hint{display:inline-flex;align-items:center;gap:.6em;margin-top:30px;color:var(--mauve);font-weight:600;font-size:.95rem;letter-spacing:.02em}
+.is-hz .hz-hint svg{width:22px;height:22px;animation:nudge 1.6s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateX(6px)}}
+.is-hz .hz-card{flex:none;width:min(520px,38vw);height:min(64vh,540px);padding:clamp(36px,3.4vw,52px);justify-content:flex-end;gap:18px}
+.is-hz .hz-card:nth-of-type(2){padding-top:120px}
+.is-hz .hz-card .blob{width:clamp(80px,8vw,120px);height:auto;margin-bottom:auto}
+.is-hz .hz-card h3{font-size:clamp(1.9rem,2.8vw,2.6rem);line-height:1.08}
+.is-hz .hz-card p{flex:none;font-size:1.05rem}
+.is-hz .hz-bar{display:block;align-self:center;width:min(320px,40vw);height:2px;background:rgba(133,88,106,.2);border-radius:2px;margin-top:clamp(28px,4vh,44px);overflow:hidden}
+.is-hz .hz-bar i{display:block;height:100%;background:var(--wine);transform:scaleX(0);transform-origin:left}
 
 /* ---------- citação ---------- */
 .belief{text-align:center}
@@ -244,11 +268,13 @@ section{position:relative;padding:clamp(80px,11vw,140px) 0}
 .steps .intro{margin-bottom:64px}
 .steps ol{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,4vw,56px);counter-reset:s}
 .steps li{counter-increment:s;position:relative}
-.steps li:not(:last-child)::after{content:"";position:absolute;top:27px;left:70px;right:calc(-1 * clamp(24px,4vw,56px) + 16px);border-top:2px dotted #A9BC98}
-.steps li::before{content:counter(s);display:grid;place-items:center;width:54px;height:54px;border-radius:50%;background:var(--sage-soft);color:#4A6338;font:400 1.5rem/1 var(--serif);margin-bottom:22px}
+.steps li:not(:last-child)::after{content:"";position:absolute;top:27px;left:70px;right:calc(-1 * clamp(24px,4vw,56px) + 16px);border-top:2px dotted #A9BC98;transform:scaleX(var(--p,1));transform-origin:left}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:54px;height:54px;border-radius:50%;background:var(--sage-soft);color:#4A6338;font:400 1.5rem/1 var(--serif);margin-bottom:22px;transition:background .5s ease,color .5s ease,transform .6s cubic-bezier(.3,1.5,.5,1)}
+.anim .steps li::before{transform:scale(.6);background:transparent;box-shadow:inset 0 0 0 1.5px #A9BC98}
+.anim .steps li.lit::before{transform:none;background:var(--sage);color:#fff;box-shadow:none}
 .steps li h3{margin-bottom:10px}
 .steps li p{color:var(--ink-soft);font-size:1rem}
-@media (max-width:860px){.steps ol{grid-template-columns:1fr}.steps li:not(:last-child)::after{display:none}}
+@media (max-width:860px){.steps ol{grid-template-columns:1fr}.steps li{padding-left:76px}.steps li::before{position:absolute;left:0;top:-4px}.steps li:not(:last-child)::after{top:62px;left:26px;right:auto;bottom:calc(-1 * clamp(24px,4vw,56px) + 4px);border-top:0;border-left:2px dotted #A9BC98;transform:scaleY(var(--p,1));transform-origin:top}}
 
 /* ---------- sobre ---------- */
 .about .wrap{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(40px,7vw,100px);align-items:center}
@@ -343,6 +369,51 @@ footer .sign{margin-top:28px;font-size:.85rem;opacity:.7;display:flex;justify-co
 .float svg{width:28px;height:28px}
 
 
+/* ---------- ciclo 6: tipografia que sobe, cursor, detalhes ---------- */
+.kicker{display:inline-flex;align-items:center;gap:10px;font-weight:600;font-size:.82rem;letter-spacing:.16em;text-transform:uppercase;color:var(--mauve);margin-bottom:18px}
+.kicker::before{content:"";width:22px;height:1.5px;background:currentColor}
+.belief .kicker{justify-content:center}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-weight:600;font-size:.82rem;letter-spacing:.16em;text-transform:uppercase;color:var(--mauve);margin-bottom:26px}
+.eyebrow i{width:9px;height:9px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--mauve)}
+h1{font-size:clamp(2.5rem,4.9vw,4.35rem);line-height:1.03;letter-spacing:-.02em;text-wrap:wrap}
+/* palavras saem de dentro de máscaras */
+.wm{display:inline-block;overflow:clip;vertical-align:top;padding:0 .04em .14em;margin:0 -.04em -.14em}
+.wi{display:inline-block;will-change:transform}
+.js [data-split]:not(.sp){opacity:0}
+.js .sp .wi{transform:translateY(108%);transition:transform 1s cubic-bezier(.2,.75,.15,1);transition-delay:calc(var(--i,0) * 55ms + var(--d0,0s))}
+.js .sp.in .wi,.ready .hero .sp .wi{transform:none}
+.hero .sp{--d0:.12s}
+@media (max-width:860px){.js .hero .sp .wi{transform:none;transition:none}.js .hero h1.sp{animation:fadein .5s ease both}.hero .eyebrow.load{opacity:1;transform:none;transition:none}}
+@keyframes fadein{from{opacity:0}}
+/* o laço em volta de "voltar?" */
+.loop{position:relative;font-style:normal;color:var(--wine-2);white-space:nowrap}
+.loop svg{position:absolute;left:-7%;top:-6%;width:114%;height:122%;overflow:visible;pointer-events:none}
+.loop path{fill:none;stroke:var(--mauve);stroke-width:2.2;stroke-linecap:round;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.4s cubic-bezier(.6,0,.2,1) 1.15s}
+.ready .loop path,.no-js .loop path{stroke-dashoffset:0}
+/* foto do topo com movimento sutil */
+.hero .arch img{transform:scale(1.06);transition:transform 1.6s cubic-bezier(.2,.7,.2,1)}
+@media (min-width:861px){.js .hero .arch{clip-path:inset(100% 0 0 0 round 50% 50% 22px 22px / 40% 40% 22px 22px);transition:clip-path 1.3s cubic-bezier(.7,0,.2,1) .1s}
+.ready .hero .arch{clip-path:inset(0 0 0 0 round 50% 50% 22px 22px / 40% 40% 22px 22px)}}
+.hero .tag{transition:translate .6s cubic-bezier(.2,.7,.2,1)}
+/* indicação de rolagem */
+.cue{position:absolute;left:50%;bottom:22px;width:26px;height:42px;margin-left:-13px;border-radius:20px;box-shadow:inset 0 0 0 1.5px rgba(87,20,42,.4)}
+.cue span{position:absolute;left:50%;top:9px;width:3px;height:8px;margin-left:-1.5px;border-radius:2px;background:var(--wine);animation:cue 1.8s cubic-bezier(.6,0,.4,1) infinite}
+@keyframes cue{0%{opacity:0;transform:translateY(-2px)}30%{opacity:1}80%,100%{opacity:0;transform:translateY(12px)}}
+@media (max-width:860px){.cue{display:none}}
+/* botão final maior */
+.btn-xl{font-size:1.15rem!important;padding:1.3em 2.2em!important}
+.mag{will-change:transform}
+/* cursor (só desktop com mouse) */
+.cursor{position:fixed;left:0;top:0;z-index:60;pointer-events:none;display:none}
+.cursor i{position:absolute;left:-5px;top:-5px;width:10px;height:10px;border-radius:50%;background:var(--wine);transition:width .35s cubic-bezier(.2,.7,.2,1),height .35s cubic-bezier(.2,.7,.2,1),left .35s cubic-bezier(.2,.7,.2,1),top .35s cubic-bezier(.2,.7,.2,1),background .3s,box-shadow .3s,opacity .3s}
+.has-cursor .cursor{display:block}
+.cursor.big i{width:54px;height:54px;left:-27px;top:-27px;background:rgba(133,88,106,.14);box-shadow:inset 0 0 0 1.5px var(--wine)}
+.cursor.light i{background:#FFF6F3}
+.cursor.light.big i{background:rgba(255,246,243,.12);box-shadow:inset 0 0 0 1.5px #FFF6F3}
+.cursor.off i{opacity:0}
+/* citação fixa enquanto as palavras acendem */
+.belief.pinned{min-height:100vh;min-height:100svh;display:grid;align-content:center;padding:100px 0 60px}
+
 /* ---------- textura de papel ---------- */
 body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .34 0 0 0 0 .08 0 0 0 0 .16 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 
@@ -360,6 +431,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opa
 .marquee{overflow:hidden;padding:22px 0;border-block:1.5px solid var(--rose);margin-bottom:clamp(10px,2vw,20px);-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
 .mq-track{display:flex;width:max-content;animation:mq 46s linear infinite}
 .marquee:hover .mq-track{animation-play-state:paused}
+.mq-js .mq-track{animation:none}
 .mq-set{display:flex;align-items:center}
 .mq-set span{font:400 clamp(1.4rem,2.6vw,2.1rem)/1 var(--serif);color:var(--wine);white-space:nowrap;padding:0 clamp(18px,2.4vw,34px)}
 .mq-set span:nth-of-type(even){color:transparent;-webkit-text-stroke:1px var(--wine)}
@@ -372,6 +444,10 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opa
   .load,.rv{opacity:1!important;transform:none!important;transition:none!important}
   .place .arch img{clip-path:none!important;transform:none!important}
   .belief blockquote .w{opacity:1!important}
+  .sp .wi{transform:none!important;transition:none!important}
+  .hero .arch{clip-path:none!important;transition:none!important}
+  .loop path{stroke-dashoffset:0!important;transition:none!important}
+  .cue span,.hz-hint svg{animation:none}
 }
 </style>
 </head>
@@ -400,22 +476,23 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opa
 <section class="hero" id="inicio">
   <div class="wrap">
     <div>
-      <h1 class="load" style="--d:0s">Por que algumas angústias e desafios parecem sempre voltar?</h1>
-      <p class="lead load" style="--d:.16s">Eu posso te ajudar a entender esses ciclos e construir novas formas de lidar com eles.</p>
-      <p class="who load" style="--d:.24s"><strong>Tainara Nascimento</strong>, psicóloga clínica. Psicoterapia para adultos e adolescentes, presencial em Gravataí e Cachoeirinha ou online.</p>
-      <div class="cta-row load" style="--d:.32s">
+      <p class="eyebrow load" style="--d:0s"><i></i>Psicoterapia para adultos e adolescentes</p>
+      <h1 data-split>Por que algumas angústias e desafios parecem sempre <em class="loop">voltar?<svg viewBox="0 0 220 90" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M168 14C120 2 40 6 14 30S30 84 110 84s104-20 100-44S150 8 88 10"/></svg></em></h1>
+      <p class="lead load" style="--d:.55s">Eu posso te ajudar a entender esses ciclos e construir novas formas de lidar com eles.</p>
+      <p class="who load" style="--d:.65s"><strong>Tainara Nascimento</strong>, psicóloga clínica. Atendimento presencial em Gravataí e Cachoeirinha, ou online.</p>
+      <div class="cta-row load" style="--d:.75s">
         <a class="btn btn-wine" href="https://wa.me/5551989154809?text=Ol%C3%A1%2C%20Tainara%21%20Vi%20seu%20site%20e%20gostaria%20de%20agendar%20uma%20consulta." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3z"/></svg>Quero agendar</a>
         <a class="btn btn-line" href="#terapia">Como funciona a terapia</a>
       </div>
     </div>
     <div class="photo load" style="--d:.08s" id="heroPhoto">
       <div class="arch"><img src="assets/img/tainara-hero.webp" alt="Tainara Nascimento sorrindo, ao ar livre" width="900" height="915" fetchpriority="high" decoding="async"></div>
-      <div class="tag t1"><b>Presencial</b>Gravataí e Cachoeirinha</div>
-      <div class="tag t2"><b>Online</b>onde você estiver</div>
+      <div class="tag t1" data-depth="-14"><b>Presencial</b>Gravataí e Cachoeirinha</div>
+      <div class="tag t2" data-depth="18"><b>Online</b>onde você estiver</div>
     </div>
   </div>
+  <a class="cue load" style="--d:1.1s" href="#terapia" aria-label="Rolar para o conteúdo"><span></span></a>
 </section>
-
 
 <div class="marquee" role="img" aria-label="Temas: Ansiedade, Autoestima, Relacionamentos, Autocobrança, Cansaço emocional, Depressão, Autoconhecimento">
   <div class="mq-track" aria-hidden="true"><div class="mq-set"><span>Ansiedade</span><i></i><span>Autoestima</span><i></i><span>Relacionamentos</span><i></i><span>Autocobrança</span><i></i><span>Cansaço emocional</span><i></i><span>Depressão</span><i></i><span>Autoconhecimento</span><i></i></div><div class="mq-set"><span>Ansiedade</span><i></i><span>Autoestima</span><i></i><span>Relacionamentos</span><i></i><span>Autocobrança</span><i></i><span>Cansaço emocional</span><i></i><span>Depressão</span><i></i><span>Autoconhecimento</span><i></i></div></div>
@@ -423,44 +500,53 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opa
 
 <section class="signs" id="terapia" data-thread="l">
   <div class="wrap">
-    <div class="head rv">
-      <h2>A psicoterapia pode ser o seu caminho se você…</h2>
-      <p class="lead">É um espaço seguro de escuta e acolhimento, onde você pode compreender seus sentimentos, reorganizar pensamentos e enfrentar dificuldades com mais clareza.</p>
+    <div class="head">
+      <p class="kicker rv">Talvez você se reconheça aqui</p>
+      <h2 class="rv" data-split>A psicoterapia pode ser o seu caminho se você…</h2>
+      <p class="lead rv">É um espaço seguro de escuta e acolhimento, onde você pode compreender seus sentimentos, reorganizar pensamentos e enfrentar dificuldades com mais clareza.</p>
     </div>
-    <ul>
-      <li class="rv" style="--d:0s"><h3>Sente um vazio</h3><p>A falta de ânimo e a tristeza viraram rotina e você não se reconhece mais como antes.</p></li>
-      <li class="rv" style="--d:.08s"><h3>Vive em alerta o tempo todo</h3><p>A ansiedade acelera os pensamentos e faz qualquer situação parecer maior do que realmente é.</p></li>
-      <li class="rv" style="--d:.16s"><h3>Tem conflitos nos relacionamentos</h3><p>As brigas se repetem, você se sente incompreendido ou percebe que sempre cai nos mesmos padrões.</p></li>
-      <li class="rv" style="--d:0s"><h3>Se cobra demais</h3><p>A autocrítica é constante e parece que nunca é suficiente, mesmo dando o seu máximo.</p></li>
-      <li class="rv" style="--d:.08s"><h3>Está emocionalmente cansado</h3><p>A sobrecarga do dia a dia drenou sua energia e você sente que não dá mais conta de tudo.</p></li>
-      <li class="rv" style="--d:.16s"><h3>Não sabe por onde começar</h3><p>Você quer mudar, mas se sente perdido, sem saber qual é o próximo passo.</p></li>
-    </ul>
+    <ol class="sign-list">
+      <li><span class="n" aria-hidden="true">01</span><div><h3>Sente um vazio</h3><p>A falta de ânimo e a tristeza viraram rotina e você não se reconhece mais como antes.</p></div></li>
+      <li><span class="n" aria-hidden="true">02</span><div><h3>Vive em alerta o tempo todo</h3><p>A ansiedade acelera os pensamentos e faz qualquer situação parecer maior do que realmente é.</p></div></li>
+      <li><span class="n" aria-hidden="true">03</span><div><h3>Tem conflitos nos relacionamentos</h3><p>As brigas se repetem, você se sente incompreendido ou percebe que sempre cai nos mesmos padrões.</p></div></li>
+      <li><span class="n" aria-hidden="true">04</span><div><h3>Se cobra demais</h3><p>A autocrítica é constante e parece que nunca é suficiente, mesmo dando o seu máximo.</p></div></li>
+      <li><span class="n" aria-hidden="true">05</span><div><h3>Está emocionalmente cansado</h3><p>A sobrecarga do dia a dia drenou sua energia e você sente que não dá mais conta de tudo.</p></div></li>
+      <li><span class="n" aria-hidden="true">06</span><div><h3>Não sabe por onde começar</h3><p>Você quer mudar, mas se sente perdido, sem saber qual é o próximo passo.</p></div></li>
+    </ol>
   </div>
 </section>
 
 <section class="focus" data-thread="r">
-  <div class="wrap">
-    <h2 class="rv">Com o que eu mais trabalho</h2>
-    <div class="grid">
-      <article class="rv" style="--d:0s">
+  <div class="hz">
+    <div class="hz-track">
+      <div class="hz-intro">
+        <p class="kicker rv">Especialidades</p>
+        <h2 class="rv" data-split>Com o que eu mais trabalho</h2>
+        <p class="hz-hint" aria-hidden="true">Continue rolando <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 12h15m-5-5 5 5-5 5"/></svg></p>
+      </div>
+      <article class="hz-card">
+        <span class="num" aria-hidden="true">01</span>
         <svg class="blob" viewBox="0 0 54 54" aria-hidden="true"><path d="M27 3c9 0 22 6 23 19s-7 28-21 29S3 42 4 27 18 3 27 3z" fill="#E8C8C4"/></svg>
         <h3>Ansiedade</h3>
         <p>A ansiedade pode tirar sua paz e te deixar sempre em alerta. Acolho o que você sente e te ajudo a entender a origem dessa inquietação, trazendo mais leveza e segurança ao seu dia a dia.</p>
         <a class="link" href="https://wa.me/5551989154809?text=Ol%C3%A1%2C%20Tainara%21%20Gostaria%20de%20conversar%20sobre%20terapia%20para%20ansiedade." target="_blank" rel="noopener">Conversar sobre isso</a>
       </article>
-      <article class="rv" style="--d:.12s">
+      <article class="hz-card">
+        <span class="num" aria-hidden="true">02</span>
         <svg class="blob" viewBox="0 0 54 54" aria-hidden="true"><circle cx="20" cy="27" r="15" fill="#DCE4D2"/><circle cx="34" cy="27" r="15" fill="#E8C8C4" fill-opacity=".85"/></svg>
         <h3>Problemas de relacionamento</h3>
         <p>Nem sempre é fácil lidar com quem amamos. Te ajudo a compreender seus padrões e necessidades emocionais e a fortalecer vínculos mais saudáveis, claros e respeitosos.</p>
         <a class="link" href="https://wa.me/5551989154809?text=Ol%C3%A1%2C%20Tainara%21%20Gostaria%20de%20conversar%20sobre%20terapia%20para%20quest%C3%B5es%20de%20relacionamento." target="_blank" rel="noopener">Conversar sobre isso</a>
       </article>
-      <article class="rv" style="--d:.24s">
+      <article class="hz-card">
+        <span class="num" aria-hidden="true">03</span>
         <svg class="blob" viewBox="0 0 54 54" aria-hidden="true"><path d="M27 50C14 50 5 40 6 28c1-9 8-11 13-6 3-12 13-22 21-17s9 20 4 30-9 15-17 15z" fill="#DCE4D2"/></svg>
         <h3>Depressão</h3>
         <p>Quando tudo parece pesado demais, o acolhimento faz diferença. Juntos, construímos um caminho de cuidado, compreensão e pequenas retomadas que te reconectem com você.</p>
         <a class="link" href="https://wa.me/5551989154809?text=Ol%C3%A1%2C%20Tainara%21%20Gostaria%20de%20conversar%20sobre%20terapia." target="_blank" rel="noopener">Conversar sobre isso</a>
       </article>
     </div>
+    <div class="hz-bar" aria-hidden="true"><i></i></div>
   </div>
 </section>
 
@@ -474,12 +560,13 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opa
 
 <section class="steps" data-thread="r">
   <div class="wrap">
-    <h2 class="rv">Como funciona a psicoterapia comigo</h2>
+    <p class="kicker rv">O processo</p>
+    <h2 class="rv" data-split>Como funciona a psicoterapia comigo</h2>
     <p class="intro lead rv">Trabalho com a Terapia Cognitivo-Comportamental (TCC): uma abordagem focada em resultados, sempre com acolhimento, clareza e prática. Sem julgamentos, sem pressa, mas com cuidado e direção.</p>
     <ol>
-      <li class="rv" style="--d:0s"><h3>Você me chama no WhatsApp</h3><p>Tira suas dúvidas, escolhe entre presencial ou online e a gente combina o melhor horário pra você.</p></li>
-      <li class="rv" style="--d:.12s"><h3>Nossa primeira sessão</h3><p>Um espaço para você contar o que está vivendo, no seu tempo, e para a gente se conhecer e construir confiança.</p></li>
-      <li class="rv" style="--d:.24s"><h3>O processo, passo a passo</h3><p>Juntos, entendemos seus pensamentos, emoções e comportamentos e transformamos isso em passos pequenos, possíveis e consistentes.</p></li>
+      <li class="rv"><h3>Você me chama no WhatsApp</h3><p>Tira suas dúvidas, escolhe entre presencial ou online e a gente combina o melhor horário pra você.</p></li>
+      <li class="rv"><h3>Nossa primeira sessão</h3><p>Um espaço para você contar o que está vivendo, no seu tempo, e para a gente se conhecer e construir confiança.</p></li>
+      <li class="rv"><h3>O processo, passo a passo</h3><p>Juntos, entendemos seus pensamentos, emoções e comportamentos e transformamos isso em passos pequenos, possíveis e consistentes.</p></li>
     </ol>
   </div>
 </section>
@@ -491,7 +578,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opa
       <img class="mark" src="assets/img/simbolo.webp" alt="" width="160" height="160" loading="lazy" decoding="async">
     </div>
     <div>
-      <h2 class="rv">Prazer, eu sou a Tainara</h2>
+      <h2 class="rv" data-split>Prazer, eu sou a Tainara</h2>
       <p class="lead rv">Para mim, cada pessoa carrega uma história única.</p>
       <p class="rv">Meu trabalho é oferecer um espaço seguro, de escuta e acolhimento, para que você possa se reconectar consigo e abrir novas possibilidades de viver. A psicoterapia é conduzida com base em conhecimentos psicológicos fundamentados cientificamente, sempre aliando técnica e acolhimento.</p>
       <ul class="creds">
@@ -505,7 +592,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opa
 
 <section class="places" id="onde" data-thread="r">
   <div class="wrap">
-    <h2 class="rv">Onde a gente se encontra</h2>
+    <h2 class="rv" data-split>Onde a gente se encontra</h2>
     <div class="grid">
       <article class="place rv" style="--d:0s">
         <div class="arch"><img src="assets/img/consultorio-gravatai.webp" alt="Sala de atendimento em Gravataí, com poltrona e janela ampla" width="700" height="933" loading="lazy" decoding="async"></div>
@@ -534,7 +621,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opa
 
 <section class="words" data-thread="l">
   <div class="wrap">
-    <h2 class="rv">O que dizem sobre o atendimento</h2>
+    <h2 class="rv" data-split>O que dizem sobre o atendimento</h2>
     <div class="grid">
       <figure class="rv" style="--d:0s"><blockquote>Ela é uma pessoa muito querida, atenciosa. Adorei ser atendida por você. Obrigada 😊</blockquote><figcaption>Avaliação no Google</figcaption></figure>
       <figure class="rv" style="--d:.12s"><blockquote>Muito obrigada pelo trabalho, Tainara! Tua dedicação foi muito importante.</blockquote><figcaption>Avaliação no Google</figcaption></figure>
@@ -557,7 +644,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opa
 
 <section class="faq" id="duvidas" data-thread="l">
   <div class="wrap">
-    <h2 class="rv">Dúvidas comuns</h2>
+    <h2 class="rv" data-split>Dúvidas comuns</h2>
     <div class="rv">
       <details><summary>Terapia é só para desabafar?<i></i></summary><div class="ans"><div><p>Não. Desabafar faz parte, mas a terapia é um processo de autoconhecimento: entender por que certas coisas se repetem e construir, com acompanhamento, formas mais leves e saudáveis de lidar com elas.</p></div></div></details>
       <details><summary>Você atende adolescentes?<i></i></summary><div class="ans"><div><p>Sim. Atendo adultos e adolescentes, tanto no presencial quanto no online.</p></div></div></details>
@@ -570,9 +657,9 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opa
 
 <section class="final" id="final" data-thread="end">
   <div class="wrap">
-    <h2 class="rv">Vamos começar?</h2>
+    <h2 class="rv" data-split>Vamos começar?</h2>
     <p class="lead rv">Clique no botão, tire suas dúvidas e agende sua primeira sessão. Não precisa saber por onde começar, a gente descobre junto.</p>
-    <a class="btn btn-wine rv" id="finalBtn" href="https://wa.me/5551989154809?text=Ol%C3%A1%2C%20Tainara%21%20Vi%20seu%20site%20e%20gostaria%20de%20agendar%20uma%20consulta." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3z"/></svg>Falar com a Tainara</a>
+    <a class="btn btn-wine btn-xl rv" id="finalBtn" href="https://wa.me/5551989154809?text=Ol%C3%A1%2C%20Tainara%21%20Vi%20seu%20site%20e%20gostaria%20de%20agendar%20uma%20consulta." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3z"/></svg>Falar com a Tainara</a>
   </div>
 </section>
 </main>
@@ -610,6 +697,8 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opa
   </div>
 </footer>
 
+<div class="cursor" aria-hidden="true"><i></i></div>
+
 <a class="float" id="float" href="https://wa.me/5551989154809?text=Ol%C3%A1%2C%20Tainara%21%20Vi%20seu%20site%20e%20gostaria%20de%20agendar%20uma%20consulta." target="_blank" rel="noopener" aria-label="Agendar pelo WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3z"/></svg></a>
 
 <script>
@@ -617,8 +706,29 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opa
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var doc = document.documentElement;
 
+  /* títulos: cada palavra dentro de uma máscara */
+  document.querySelectorAll('[data-split]').forEach(function(el){
+    var i = 0;
+    (function walk(node){
+      Array.prototype.slice.call(node.childNodes).forEach(function(c){
+        if(c.nodeType === 3){
+          var frag = document.createDocumentFragment();
+          c.textContent.split(/(\s+)/).forEach(function(part){
+            if(!part) return;
+            if(/^\s+$/.test(part)){ frag.appendChild(document.createTextNode(' ')); return; }
+            var m = document.createElement('span'); m.className = 'wm';
+            var w = document.createElement('span'); w.className = 'wi'; w.style.setProperty('--i', i++); w.textContent = part;
+            m.appendChild(w); frag.appendChild(m);
+          });
+          node.replaceChild(frag, c);
+        } else if(c.nodeType === 1 && c.tagName.toLowerCase() !== 'svg'){ walk(c); }
+      });
+    })(el);
+    el.classList.add('sp');
+  });
+
   /* entrada */
-  requestAnimationFrame(function(){ document.body.classList.add('ready'); });
+  requestAnimationFrame(function(){ requestAnimationFrame(function(){ document.body.classList.add('ready'); }); });
 
   /* topo e botão flutuante */
   var top = document.getElementById('top'), fl = document.getElementById('float');
@@ -645,7 +755,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opa
   var io = new IntersectionObserver(function(es){
     es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
   }, {threshold:.12, rootMargin:'0px 0px -4% 0px'});
-  document.querySelectorAll('.rv').forEach(function(el){ io.observe(el); });
+  document.querySelectorAll('.rv, .sp').forEach(function(el){ io.observe(el); });
 
   /* citação palavra por palavra */
   var q = document.getElementById('quote');
@@ -673,7 +783,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opa
   var svg = document.getElementById('thread'), path = document.getElementById('threadPath'), path2 = document.getElementById('threadLight'), clip = document.getElementById('darkClip'), dot = svg.querySelector('.end');
   var total = 0, loopLen = 0, samples = [], loadP = 0, endPt = null;
 
-  function abs(el){ var r = el.getBoundingClientRect(); return {x:r.left + window.scrollX, y:r.top + window.scrollY, w:r.width, h:r.height}; }
+  function abs(el){ if(el.parentNode && el.parentNode.classList.contains('pin-spacer')) el = el.parentNode; var r = el.getBoundingClientRect(); return {x:r.left + window.scrollX, y:r.top + window.scrollY, w:r.width, h:r.height}; }
 
   var lastSize = '';
   function build(force){
@@ -790,7 +900,8 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opa
   }
   function easeIO(t){ return t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t+2, 3)/2; }
 
-  function frame(){ chrome(); quote(); parallax(); draw(); }
+  var quoteST = false;
+  function frame(){ chrome(); if(!quoteST) quote(); parallax(); draw(); }
   var ticking = false;
   window.addEventListener('scroll', function(){ if(!ticking){ ticking = true; requestAnimationFrame(function(){ frame(); ticking = false; }); } }, {passive:true});
 
@@ -802,6 +913,139 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opa
   document.querySelectorAll('details').forEach(function(dt){ dt.addEventListener('toggle', function(){ setTimeout(rebuild, 420); }); });
 
   build(); frame();
+
+  /* ---------- ciclo 6: movimento com GSAP, Lenis e cursor ---------- */
+  var fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  // cursor e botões magnéticos: só com mouse
+  if(fine && !reduce){
+    var cur = document.querySelector('.cursor'), cx0 = -100, cy0 = -100, mx = -100, my = -100;
+    doc.classList.add('has-cursor');
+    window.addEventListener('mousemove', function(e){ mx = e.clientX; my = e.clientY; }, {passive:true});
+    document.addEventListener('mouseover', function(e){
+      var t = e.target;
+      cur.classList.toggle('big', !!t.closest('a, button, summary'));
+      cur.classList.toggle('light', !!t.closest('.words, footer, .top.solid, .btn-wine'));
+    });
+    document.addEventListener('mouseleave', function(){ cur.classList.add('off'); });
+    document.addEventListener('mouseenter', function(){ cur.classList.remove('off'); });
+    (function loop(){
+      cx0 += (mx - cx0) * .22; cy0 += (my - cy0) * .22;
+      cur.style.transform = 'translate3d(' + cx0 + 'px,' + cy0 + 'px,0)';
+      requestAnimationFrame(loop);
+    })();
+
+    document.querySelectorAll('.cta-row .btn, #finalBtn, .insta .btn').forEach(function(b){
+      b.classList.add('mag');
+      b.addEventListener('mousemove', function(e){
+        var r = b.getBoundingClientRect();
+        b.style.transform = 'translate(' + ((e.clientX - r.left - r.width/2) * .28) + 'px,' + ((e.clientY - r.top - r.height/2) * .38) + 'px)';
+      });
+      b.addEventListener('mouseleave', function(){ b.style.transform = ''; });
+    });
+
+    // foto do topo acompanha o mouse de leve
+    var hero = document.querySelector('.hero'), himg = hero.querySelector('.arch img'), tags = hero.querySelectorAll('.tag');
+    hero.addEventListener('mousemove', function(e){
+      var px = e.clientX / window.innerWidth - .5, py = e.clientY / window.innerHeight - .5;
+      himg.style.transform = 'scale(1.08) translate(' + (px * -14) + 'px,' + (py * -10) + 'px)';
+      tags.forEach(function(t){ var d = +t.dataset.depth; t.style.translate = (px * d) + 'px ' + (py * d) + 'px'; });
+    });
+  }
+
+  function motion(){
+    if(reduce || !window.gsap || !window.ScrollTrigger) return;
+    gsap.registerPlugin(ScrollTrigger);
+    doc.classList.add('anim');
+
+    // rolagem suave
+    if(window.Lenis && fine){
+      var lenis = new Lenis({lerp:.1, anchors:{offset:-72}});
+      lenis.on('scroll', ScrollTrigger.update);
+      gsap.ticker.add(function(t){ lenis.raf(t * 1000); });
+      gsap.ticker.lagSmoothing(0);
+      doc.classList.add('smooth');
+    }
+
+    // faixa de temas: acelera e muda de sentido com a rolagem
+    var mq = document.querySelector('.marquee'), track = mq.querySelector('.mq-track'), mqX = 0, dir = -1, boost = 0;
+    mq.classList.add('mq-js');
+    var paused = false;
+    mq.addEventListener('mouseenter', function(){ paused = true; });
+    mq.addEventListener('mouseleave', function(){ paused = false; });
+    ScrollTrigger.create({trigger:mq, start:'top bottom', end:'bottom top', onUpdate:function(self){
+      var v = self.getVelocity(); if(Math.abs(v) > 30) dir = v > 0 ? -1 : 1;
+      boost = Math.min(9, Math.abs(v) / 260);
+    }});
+    gsap.ticker.add(function(t, dt){
+      if(paused) return;
+      var w = track.scrollWidth / 2;
+      mqX += dir * (0.045 + boost * .09) * dt;
+      boost *= .93;
+      if(mqX <= -w) mqX += w; if(mqX > 0) mqX -= w;
+      track.style.transform = 'translate3d(' + mqX + 'px,0,0)';
+    });
+
+    // lista "se você…": acende o item que está sendo lido
+    gsap.utils.toArray('.sign-list li').forEach(function(li){
+      ScrollTrigger.create({trigger:li, start:'top 62%', end:'bottom 38%', toggleClass:'on'});
+    });
+
+    var mm = gsap.matchMedia();
+
+    // especialidades em faixa horizontal no desktop
+    mm.add('(min-width: 1024px) and (min-height: 620px)', function(){
+      var sec = document.querySelector('.focus'), tr = sec.querySelector('.hz-track'), bar = sec.querySelector('.hz-bar i');
+      sec.classList.add('is-hz');
+      var dist = function(){ return Math.max(0, tr.scrollWidth - window.innerWidth); };
+      var tw = gsap.to(tr, {x:function(){ return -dist(); }, ease:'none', scrollTrigger:{
+        trigger:sec, start:'top top', end:function(){ return '+=' + dist(); }, pin:true, scrub:.8, invalidateOnRefresh:true,
+        onUpdate:function(self){ bar.style.transform = 'scaleX(' + self.progress + ')'; }
+      }});
+      gsap.utils.toArray('.hz-card').forEach(function(c){
+        gsap.from(c.querySelector('.blob'), {rotate:-30, scale:.6, ease:'none', scrollTrigger:{trigger:c, containerAnimation:tw, start:'left 95%', end:'left 45%', scrub:true}});
+      });
+      return function(){ sec.classList.remove('is-hz'); };
+    });
+
+    // citação: no desktop a seção para e as palavras acendem com a rolagem
+    var q = document.getElementById('quote'), ws = q.querySelectorAll('.w');
+    quoteST = true;
+    function light(p){ var n = Math.round(p * ws.length); ws.forEach(function(w, i){ w.classList.toggle('on', i < n); }); }
+    mm.add('(min-width: 860px) and (min-height: 620px)', function(){
+      var sec = document.querySelector('.belief'); sec.classList.add('pinned');
+      ScrollTrigger.create({trigger:sec, start:'top top', end:'+=110%', pin:true, scrub:true, onUpdate:function(s){ light(Math.min(1, s.progress * 1.15)); }});
+      return function(){ sec.classList.remove('pinned'); };
+    });
+    mm.add('(max-width: 859px), (max-height: 619px)', function(){
+      ScrollTrigger.create({trigger:q, start:'top 85%', end:'bottom 45%', scrub:true, onUpdate:function(s){ light(s.progress); }});
+    });
+
+    // passos: a linha pontilhada liga um passo ao outro
+    var steps = gsap.utils.toArray('.steps li');
+    steps.forEach(function(li){ li.style.setProperty('--p', 0); });
+    ScrollTrigger.create({trigger:'.steps ol', start:'top 75%', end:'bottom 55%', scrub:.6, onUpdate:function(s){
+      var seg = s.progress * (steps.length - 1 + .001);
+      steps.forEach(function(li, i){
+        li.style.setProperty('--p', Math.max(0, Math.min(1, seg - i)));
+        li.classList.toggle('lit', seg >= i - .02 || s.progress > .98);
+      });
+    }});
+
+    ScrollTrigger.addEventListener('refresh', function(){ build(true); draw(); });
+    ScrollTrigger.refresh();
+  }
+  // as bibliotecas de movimento só chegam depois da página pronta, para não disputar banda com a foto do topo
+  function loadMotion(){
+    if(reduce) return;
+    var libs = ['gsap.min.js', 'ScrollTrigger.min.js', 'lenis.min.js'], n = 0;
+    libs.forEach(function(f){
+      var sc = document.createElement('script'); sc.src = 'assets/js/' + f; sc.async = false;
+      sc.onload = function(){ if(++n === libs.length) motion(); };
+      document.body.appendChild(sc);
+    });
+  }
+  if(document.readyState === 'complete') loadMotion(); else window.addEventListener('load', loadMotion);
 
   // desenho de abertura: o ciclo se fecha em volta dela
   if(!reduce){
