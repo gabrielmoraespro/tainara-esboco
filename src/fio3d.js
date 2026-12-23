@@ -157,6 +157,17 @@ export function start(opts){
     tx = e.clientX / W - 0.5; ty = e.clientY / H - 0.5;
   }, { passive: true });
   document.addEventListener('mouseleave', () => { mx = my = -9999; });
+  // no celular, o dedo também afasta os pontos e inclina o nó
+  const touch = (e) => {
+    const p = e.touches[0];
+    mx = p.clientX; my = p.clientY;
+    tx = mx / W - 0.5; ty = my / H - 0.5;
+  };
+  const release = () => { mx = my = -9999; tx = ty = 0; };
+  window.addEventListener('touchstart', touch, { passive: true });
+  window.addEventListener('touchmove', touch, { passive: true });
+  window.addEventListener('touchend', release);
+  window.addEventListener('touchcancel', release);
 
   let running = true, last = performance.now(), time = 0, raf = 0;
   function frame(now){

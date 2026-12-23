@@ -414,6 +414,68 @@ h1{font-size:clamp(2.5rem,4.9vw,4.35rem);line-height:1.03;letter-spacing:-.02em;
 /* citação fixa enquanto as palavras acendem */
 .belief.pinned{min-height:100vh;min-height:100svh;display:grid;align-content:center;padding:100px 0 60px}
 
+/* ---------- movimento no celular ----------
+   Tudo depende de .anim (só existe com GSAP carregado e sem prefers-reduced-motion).
+   As seções que "param" usam position:sticky, que no toque é mais estável que o pin do GSAP. */
+@media (max-width:859px){
+  /* topo: selos flutuam; a foto aproxima com a rolagem */
+  .anim .hero .arch img{transition:none}
+  .anim .hero .tag{animation:flutua 5.5s ease-in-out infinite alternate}
+  .anim .hero .tag.t2{animation-duration:4.4s;animation-delay:-2s}
+
+  /* "se você...": número grande que se preenche e linha que se desenha */
+  .anim .sign-list li{grid-template-columns:58px 1fr;border-color:transparent;position:relative}
+  .anim .sign-list li::before{content:"";position:absolute;left:0;right:0;top:-1.5px;height:1.5px;background:var(--mauve);transform:scaleX(var(--l,0));transform-origin:left}
+  .anim .sign-list .n{font-size:2.3rem;padding-top:0;letter-spacing:-.02em;color:transparent;-webkit-text-stroke:1px var(--mauve);transition:color .5s ease}
+  .anim .sign-list li.on .n{color:var(--wine)}
+  .anim .sign-list h3,.anim .sign-list li.on h3{transition:none}
+
+  /* especialidades: os cartões atravessam a tela */
+  .focus.is-hz.hz-m{height:calc(100vh + var(--dist,900px));height:calc(100svh + var(--dist,900px));touch-action:pan-y}
+  .hz-m .hz{position:sticky;top:0;height:100vh;height:100svh;perspective:1100px}
+  .hz-m .hz-track{gap:18px;padding:64px 12vw 0 var(--pad);touch-action:pan-y}
+  .hz-m .hz-intro{width:74vw}
+  .hz-m .hz-card{width:76vw;height:min(68vh,490px);height:min(68svh,490px);padding:26px 24px 28px;gap:12px;transition:none;box-shadow:0 26px 44px -34px rgba(87,20,42,.55)}
+  .hz-m .hz-card:hover{box-shadow:0 26px 44px -34px rgba(87,20,42,.55)}
+  .hz-m .hz-card:nth-of-type(2){padding-top:26px;border-radius:28px}
+  .hz-m .hz-card .num{font-size:5rem;right:20px}
+  .hz-m .hz-card .blob{width:82px;flex:none;transition:none}
+  .hz-m .hz-card h3{font-size:1.6rem}
+  .hz-m .hz-card p{font-size:1rem;line-height:1.55}
+  .hz-m .hz-bar{margin-top:26px}
+
+  /* citação: a tela para enquanto as palavras acendem */
+  .belief.hold{height:205vh;height:205svh;padding:0}
+  .belief.hold .wrap{position:sticky;top:0;min-height:100vh;min-height:100svh;display:grid;align-content:center;padding-top:64px}
+  .belief.hold .pre{margin-bottom:26px}
+  .belief.hold .post{margin-top:28px}
+
+  /* passos, formação e depoimentos entram pelos lados */
+  .anim .steps li.rv:not(.in){transform:translateX(44px)}
+  .anim .creds li.rv:not(.in){transform:translateX(-32px)}
+  .anim .words figure.rv:not(.in){transform:translateX(56px)}
+  .anim .words figure.rv:nth-child(even):not(.in){transform:translateX(-56px)}
+
+  /* onde atendo: cartões que se empilham */
+  .places.stack .grid{display:block;max-width:none}
+  .stack .place{position:sticky;top:calc(76px + var(--k,0) * 10px);background:#FFF8F5;border-radius:28px;padding:16px 18px 22px;margin-bottom:34px;box-shadow:0 -14px 34px -26px rgba(87,20,42,.6),0 0 0 1px rgba(232,200,196,.6);transform-origin:50% 0;opacity:1;transition:none}
+  .stack .place.rv:not(.in){transform:none}
+  .stack .place:last-child{margin-bottom:0}
+  .stack .place .arch,.stack .place:hover .arch{aspect-ratio:auto;height:calc(var(--ah,36) * 1vh);height:calc(var(--ah,36) * 1svh);margin-bottom:18px;border-radius:50% 50% 18px 18px / 56% 56% 18px 18px;transform:none}
+  .stack .place .arch img{transition-duration:.9s,1.2s;transition-delay:0s}
+  .stack .place address{margin:10px 0 12px}
+}
+@media (max-width:859px) and (max-height:620px){
+  .hz-m .hz-card{height:78vh;height:78svh;padding:18px 20px 20px;gap:9px}
+  .hz-m .hz-card:nth-of-type(2){padding-top:18px}
+  .hz-m .hz-card .blob{width:52px}
+  .hz-m .hz-card .num{font-size:3.6rem;top:14px}
+  .hz-m .hz-card h3{font-size:1.4rem}
+  .hz-m .hz-card p{font-size:.96rem;line-height:1.5}
+  .hz-m .hz-bar{margin-top:16px}
+}
+@keyframes flutua{from{translate:0 -4px}to{translate:0 6px}}
+
 /* fio em 3D (WebGL) atrás do conteúdo */
 #fio3d{position:fixed;inset:0;width:100%;height:100%;z-index:15;pointer-events:none;opacity:0;transition:opacity 1.2s ease}
 #fio3d.on{opacity:1}
@@ -793,7 +855,10 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opa
 
   var lastSize = '';
   function build(force){
+    // o próprio SVG não pode contar na medida, senão a página nunca encolhe
+    svg.style.height = '0px';
     var vw = doc.clientWidth, H = doc.scrollHeight;
+    svg.style.height = H + 'px';
     var key = vw + 'x' + H;
     if(!force && key === lastSize) return;
     lastSize = key;
@@ -959,6 +1024,142 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opa
     });
   }
 
+  // altura da tela com a barra do navegador aberta (100svh), a menor que o visitante vai ter
+  function svh(){
+    var d = document.createElement('div');
+    d.style.cssText = 'position:absolute;visibility:hidden;height:100vh;height:100svh';
+    document.body.appendChild(d);
+    var h = d.offsetHeight; d.remove(); return h;
+  }
+
+  /* movimento no celular: cada seção com um gesto próprio, sempre guiado pela rolagem */
+  function mobileMotion(){
+    var $ = function(s){ return document.querySelector(s); }, all = gsap.utils.toArray, undo = [];
+
+    // topo: a foto aproxima e os selos se afastam enquanto o nó se desfaz
+    var out = {trigger:'.hero', start:'top top', end:'70% top', scrub:.5};
+    gsap.fromTo('.hero .arch img', {scale:1.06, yPercent:0}, {scale:1.24, yPercent:5, ease:'none', scrollTrigger:out});
+    gsap.to('.hero .tag.t1', {x:-12, y:-64, rotate:-5, ease:'none', scrollTrigger:out});
+    gsap.to('.hero .tag.t2', {x:10, y:56, rotate:5, ease:'none', scrollTrigger:out});
+
+    // "se você...": a linha se desenha e o título desliza até o lugar
+    all('.sign-list li').forEach(function(li){
+      var st = {trigger:li, start:'top 96%', end:'top 58%', scrub:.4};
+      gsap.fromTo(li, {'--l':0}, {'--l':1, ease:'none', scrollTrigger:st});
+      gsap.fromTo(li.querySelector('h3'), {x:54}, {x:0, ease:'power2.out', scrollTrigger:st});
+      gsap.fromTo(li.querySelector('.n'), {y:34}, {y:0, ease:'power2.out', scrollTrigger:st});
+    });
+
+    undo.push(mobileCards());
+
+    // sobre: a foto se abre de um círculo e o símbolo gira até encaixar
+    gsap.fromTo('.about .frame', {clipPath:'inset(16% 18% 16% 18% round 170px)'}, {clipPath:'inset(0% 0% 0% 0% round 28px)', ease:'none', scrollTrigger:{trigger:'.about .pic', start:'top 92%', end:'top 34%', scrub:.4}});
+    gsap.fromTo('.about .mark', {rotate:-200, scale:.4}, {rotate:0, scale:1, ease:'none', scrollTrigger:{trigger:'.about .pic', start:'top 70%', end:'top 18%', scrub:.6}});
+
+    undo.push(mobilePlaces());
+
+    // depoimentos: o painel vinho se abre até as bordas
+    gsap.fromTo('.words', {clipPath:'inset(0% 9% 0% 9% round 60px)'}, {clipPath:'inset(0% 0% 0% 0% round 28px)', ease:'none', scrollTrigger:{trigger:'.words', start:'top 96%', end:'top 40%', scrub:.4}});
+    gsap.fromTo('.insta img', {rotate:-160}, {rotate:0, ease:'none', scrollTrigger:{trigger:'.insta', start:'top 90%', end:'top 35%', scrub:.6}});
+
+    // dúvidas: as perguntas sobem uma a uma (as que já estão na tela ficam como estão)
+    all('.faq details').forEach(function(d){
+      if(d.getBoundingClientRect().top > window.innerHeight && !d.classList.contains('rv')){ d.classList.add('rv'); io.observe(d); }
+    });
+
+    return function(){ undo.forEach(function(f){ if(f) f(); }); };
+  }
+
+  // especialidades no celular: seção parada, cartões atravessam a tela (rolando ou arrastando para o lado)
+  function mobileCards(){
+    var sec = document.querySelector('.focus'), tr = sec.querySelector('.hz-track'), bar = sec.querySelector('.hz-bar i'), cards = gsap.utils.toArray('.hz-card');
+    function dist(){ return Math.max(0, tr.scrollWidth - doc.clientWidth); }
+    function off(){ sec.classList.remove('is-hz', 'hz-m'); sec.style.removeProperty('--dist'); }
+    sec.classList.add('is-hz', 'hz-m');
+    // tela baixa ou letra ampliada: se algum texto não couber, fica a lista normal
+    var fits = cards.every(function(c){ return c.querySelector('.blob').getBoundingClientRect().top - c.getBoundingClientRect().top >= 16; }) && tr.offsetHeight + 40 <= svh();
+    if(!fits){ off(); return; }
+
+    function setDist(){ sec.style.setProperty('--dist', dist() + 'px'); }
+    setDist();
+    ScrollTrigger.addEventListener('refreshInit', setDist);
+    var tw = gsap.to(tr, {x:function(){ return -dist(); }, ease:'none', scrollTrigger:{
+      trigger:sec, start:'top top', end:'bottom bottom', scrub:.35, invalidateOnRefresh:true,
+      onUpdate:function(self){ bar.style.transform = 'scaleX(' + self.progress + ')'; }
+    }});
+    cards.forEach(function(c){
+      var st = {trigger:c, containerAnimation:tw, start:'left 105%', end:'left 30%', scrub:true};
+      gsap.fromTo(c, {rotateY:-26, scale:.9}, {rotateY:0, scale:1, ease:'none', scrollTrigger:st});
+      gsap.fromTo(c.querySelector('.blob'), {rotate:-70, scale:.45}, {rotate:0, scale:1, ease:'none', scrollTrigger:st});
+      gsap.fromTo(c.querySelector('.num'), {x:70}, {x:0, ease:'none', scrollTrigger:st});
+    });
+
+    // posição da rolagem em que cada painel (abertura + cartões) fica no centro
+    function stops(){
+      var y0 = sec.getBoundingClientRect().top + window.scrollY, d = dist(), len = Math.max(1, sec.offsetHeight - window.innerHeight);
+      return [].map.call(tr.children, function(el){
+        var x = el.offsetLeft - tr.offsetLeft + el.offsetWidth/2 - doc.clientWidth/2;
+        return y0 + Math.max(0, Math.min(1, x / d)) * len;
+      });
+    }
+    // arrastar para o lado também anda
+    var x0 = 0, y0 = 0, sy = 0, side = null, dx = 0;
+    function ts(e){ x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; sy = window.scrollY; side = null; dx = 0; }
+    function tm(e){
+      dx = e.touches[0].clientX - x0;
+      var dy = e.touches[0].clientY - y0;
+      if(side === null && Math.abs(dx) + Math.abs(dy) > 8) side = Math.abs(dx) > Math.abs(dy);
+      if(!side) return;
+      var s = stops();
+      window.scrollTo({top:Math.max(s[0], Math.min(s[s.length-1], sy - dx)), behavior:'instant'});
+    }
+    function te(){
+      if(!side || Math.abs(dx) < 24) return;
+      var s = stops(), near = 0;
+      s.forEach(function(v, i){ if(Math.abs(v - sy) < Math.abs(s[near] - sy)) near = i; });
+      window.scrollTo({top:s[Math.max(0, Math.min(s.length - 1, near + (dx < 0 ? 1 : -1)))], behavior:'smooth'});
+      side = null;
+    }
+    // quem navega por teclado ou leitor de tela vê o cartão que recebeu o foco
+    function fo(e){
+      var c = e.target.closest('.hz-card');
+      if(c && e.target.matches(':focus-visible')) window.scrollTo({top:stops()[cards.indexOf(c) + 1], behavior:'instant'});
+    }
+    sec.addEventListener('touchstart', ts, {passive:true});
+    sec.addEventListener('touchmove', tm, {passive:true});
+    sec.addEventListener('touchend', te);
+    sec.addEventListener('focusin', fo);
+    return function(){
+      ScrollTrigger.removeEventListener('refreshInit', setDist);
+      sec.removeEventListener('touchstart', ts); sec.removeEventListener('touchmove', tm);
+      sec.removeEventListener('touchend', te); sec.removeEventListener('focusin', fo);
+      bar.style.transform = ''; off();
+    };
+  }
+
+  // onde atendo no celular: cada lugar cobre o anterior, que recua
+  function mobilePlaces(){
+    var sec = document.querySelector('.places'), cards = gsap.utils.toArray('.place');
+    sec.classList.add('stack');
+    cards.forEach(function(c, i){ c.style.setProperty('--k', i); });
+    var room = svh() - 76 - cards.length * 10;
+    // em tela baixa a foto encolhe até o cartão caber; se nem assim couber, fica a lista normal
+    var fits = [36, 31, 26].some(function(h){
+      sec.style.setProperty('--ah', h);
+      return cards.every(function(c){ return c.offsetHeight <= room; });
+    });
+    if(!fits){ sec.classList.remove('stack'); return; }
+    ScrollTrigger.create({trigger:sec, start:'top bottom', end:'bottom top', onUpdate:function(){
+      var tops = cards.map(function(c){ return c.getBoundingClientRect().top; });
+      cards.forEach(function(c, i){
+        if(i === cards.length - 1) return;
+        var h = c.offsetHeight, p = Math.max(0, Math.min(1, 1 - (tops[i+1] - tops[i]) / h));
+        c.style.transform = p ? 'scale(' + (1 - p * .07).toFixed(4) + ')' : '';
+      });
+    }});
+    return function(){ sec.classList.remove('stack'); cards.forEach(function(c){ c.style.transform = ''; }); };
+  }
+
   function motion(){
     if(reduce || !window.gsap || !window.ScrollTrigger) return;
     gsap.registerPlugin(ScrollTrigger);
@@ -989,7 +1190,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opa
       mqX += dir * (0.045 + boost * .09) * dt;
       boost *= .93;
       if(mqX <= -w) mqX += w; if(mqX > 0) mqX -= w;
-      track.style.transform = 'translate3d(' + mqX + 'px,0,0)';
+      track.style.transform = 'translate3d(' + mqX + 'px,0,0)' + (fine ? '' : ' skewX(' + (dir * boost * 1.6).toFixed(2) + 'deg)');
     });
 
     // lista "se você…": acende o item que está sendo lido
@@ -1024,8 +1225,18 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opa
       return function(){ sec.classList.remove('pinned'); };
     });
     mm.add('(max-width: 859px), (max-height: 619px)', function(){
-      ScrollTrigger.create({trigger:q, start:'top 85%', end:'bottom 45%', scrub:true, onUpdate:function(s){ light(s.progress); }});
+      var sec = document.querySelector('.belief');
+      // no celular a tela também para, desde que o texto inteiro caiba nela
+      if(window.innerWidth < 860){
+        sec.classList.add('hold');
+        if(sec.querySelector('.wrap').offsetHeight > svh() + 2) sec.classList.remove('hold');
+      }
+      if(sec.classList.contains('hold')) ScrollTrigger.create({trigger:sec, start:'top 35%', end:'bottom bottom', onUpdate:function(s){ light(Math.min(1, s.progress * 1.12)); }});
+      else ScrollTrigger.create({trigger:q, start:'top 85%', end:'bottom 45%', onUpdate:function(s){ light(s.progress); }});
+      return function(){ sec.classList.remove('hold'); };
     });
+
+    mm.add('(max-width: 859px)', mobileMotion);
 
     // passos: a linha pontilhada liga um passo ao outro
     var steps = gsap.utils.toArray('.steps li');
